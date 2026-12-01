@@ -299,7 +299,7 @@ void GPIOF_Handler(void) {
         // Handle PF4 interrupt
         // ...
         
-        GPIOF->ICR |= (1 << 4);  // MUST clear flag!
+        GPIOF->ICR = (1 << 4);   // MUST clear flag!
     }
 }
 \end{lstlisting}
@@ -696,7 +696,7 @@ For the TM4C123, all GPIO interrupts (IRQ0-IRQ4) for Ports A-E, and Port F (IRQ3
 \noindent
 \textbf{Example — Enabling Port F Manually}
 \begin{lstlisting}[caption={Enable GPIO Port F interrupt manually}, language=C]
-NVIC->ISER[0] |= (1 << 30);   // IRQ30 - NVIC_EN0 bit 30
+NVIC->ISER[0] = (1 << 30);    // IRQ30 - NVIC_EN0 bit 30
 \end{lstlisting}
 
 \noindent
@@ -737,11 +737,11 @@ When a GPIO interrupt occurs, the NVIC calls the corresponding ISR. For GPIO Por
 void GPIOF_Handler(void) {
     if (GPIOF->MIS & (1 << 4)) {     // Check if PF4 caused interrupt
         // Respond to SW1 press
-        GPIOF->ICR |= (1 << 4);      // Clear PF4 interrupt flag
+        GPIOF->ICR = (1 << 4);       // Clear PF4 interrupt flag
     }
     if (GPIOF->MIS & (1 << 0)) {     // Check if PF0 caused interrupt
         // Respond to SW2 press
-        GPIOF->ICR |= (1 << 0);      // Clear PF0 interrupt flag
+        GPIOF->ICR = (1 << 0);       // Clear PF0 interrupt flag
     }
 }
 \end{lstlisting}
@@ -782,9 +782,9 @@ This example configures SW1 and SW2 to generate interrupts on button presses and
   \item \texttt{GPIOF->CR = 0x01;} allows changes to PF0.
   \item \texttt{GPIOF->IS \&= \textasciitilde(SW1 | SW2);} configures edge-sensitive interrupts.
   \item \texttt{GPIOF->IEV \&= \textasciitilde(SW1 | SW2);} selects falling-edge trigger (button press).
-  \item \texttt{GPIOF->ICR |= (SW1 | SW2);} clears any prior interrupt flags before enabling.
+  \item \texttt{GPIOF->ICR = (SW1 | SW2);} clears any prior interrupt flags before enabling.
   \item \texttt{GPIOF->IM |= (SW1 | SW2);} unmasks (enables) interrupts for SW1 and SW2.
-  \item \texttt{NVIC->ISER[0] |= (1<<30);} enables GPIO Port F interrupt in NVIC.
+  \item \texttt{NVIC->ISER[0] = (1<<30);} enables GPIO Port F interrupt in NVIC.
   \item The ISR checks \texttt{GPIOF->MIS} to identify which switch caused the interrupt.
   \item Each interrupt flag must be cleared with \texttt{GPIOF->ICR} to prevent re-triggering.
 \end{itemize}

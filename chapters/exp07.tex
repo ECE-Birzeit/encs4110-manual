@@ -712,7 +712,7 @@ This example configures TIMER1 in 16-bit periodic mode with maximum prescaler to
   \item \texttt{TIMER1->TAPR = (1 << 8) - 1;} sets the prescaler to its maximum (255, divisor = 256).
   \item \texttt{TIMER1->TAILR = (1 << 16) - 1;} writes 65535 (\texttt{0xFFFF}, the 16-bit maximum).
   \item Period: $T = \frac{65536 \times 256}{50{,}000{,}000} \approx 0.335$ seconds.
-  \item \texttt{NVIC->ISER[0] |= (1<<21);} enables TIMER1A interrupt (IRQ 21).
+  \item \texttt{NVIC->ISER[0] = (1<<21);} enables TIMER1A interrupt (IRQ 21).
   \item \texttt{TIMER1A\_Handler()} toggles the blue LED and clears the interrupt flag.
 \end{itemize}
 
