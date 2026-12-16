@@ -148,34 +148,29 @@ The \texttt{CTRL} register controls the SysTick timer operation and provides sta
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{15}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{COUNT}} \\
-\bitheader{0-15} \\
-\bitbox{13}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{SRC}} & \bitbox{1}{\miniscule{INT}} & \bitbox{1}{\miniscule{ENABLE}}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/STCTRL.pdf}
 \caption{SysTick CTRL Register}
 \end{figure}
 
 \noindent
-\textbf{Key Bits} (names match the CMSIS \texttt{SysTick->CTRL} bit definitions you'll see in code):
+\textbf{Key Bits} (names match the datasheet's \texttt{STCTRL} fields):
 \begin{itemize}[nosep]
   \item \textbf{Bit 0 (ENABLE)}: Enable/disable the SysTick timer
     \begin{itemize}[nosep]
       \item 0 = Timer disabled
       \item 1 = Timer enabled
     \end{itemize}
-  \item \textbf{Bit 1 (TICKINT)}: Enable SysTick interrupt
+  \item \textbf{Bit 1 (INTEN)}: Enable SysTick interrupt
     \begin{itemize}[nosep]
       \item 0 = No interrupt when counter reaches zero
       \item 1 = Generate interrupt when counter reaches zero
     \end{itemize}
-  \item \textbf{Bit 2 (CLKSOURCE)}: Clock source selection
+  \item \textbf{Bit 2 (CLK\_SRC)}: Clock source selection
     \begin{itemize}[nosep]
       \item 0 = PIOSC divided by 4 (precision internal oscillator / 4)
       \item 1 = Processor (system) clock (typical)
     \end{itemize}
-  \item \textbf{Bit 16 (COUNTFLAG)}: Counter reached zero since last read (read-only)
+  \item \textbf{Bit 16 (COUNT)}: Counter reached zero since last read (read-only)
     \begin{itemize}[nosep]
       \item 0 = Has not counted to zero
       \item 1 = Has counted to zero (cleared on read)
@@ -183,7 +178,7 @@ The \texttt{CTRL} register controls the SysTick timer operation and provides sta
 \end{itemize}
 \bigskip
 
-\subsubsection*{SysTick Reload Value Register (STLOAD)}
+\subsubsection*{SysTick Reload Value Register (STRELOAD)}
 \textbf{Register:} \texttt{SysTick->LOAD} — SysTick Reload Value (\texttt{0xE000E014})
 
 \noindent
@@ -191,10 +186,7 @@ The \texttt{LOAD} register holds the value that is loaded into the counter when 
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=0.7em]{32}
-\bitheader{31,24,23,0} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{24}{RELOAD}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/STRELOAD.pdf}
 \caption{SysTick LOAD Register — 24-bit Reload Value}
 \end{figure}
 
@@ -210,15 +202,12 @@ The \texttt{VAL} register contains the current value of the SysTick counter.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=0.7em]{32}
-\bitheader{31,24,23,0} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{24}{CURRENT}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/STCURRENT.pdf}
 \caption{SysTick VAL Register — Current Counter Value}
 \end{figure}
 
 \noindent
-\textbf{CURRENT Field (Bits 23:0):} Current counter value. Writing any value clears the counter to zero and clears the \texttt{COUNTFLAG} in \texttt{CTRL}.
+\textbf{CURRENT Field (Bits 23:0):} Current counter value. Writing any value clears the counter to zero and clears the \texttt{COUNT} bit in \texttt{CTRL}.
 
 \subsubsection{SysTick Timing Calculation}
 
@@ -352,12 +341,7 @@ The \texttt{CFG} register selects the timer width (16-bit or 32-bit mode).
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{13}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{3}{GPTMCFG}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMCFG.pdf}
 \caption{GPTMCFG Register — Timer Width Configuration}
 \end{figure}
 
@@ -380,14 +364,7 @@ The \texttt{TAMR} register configures the operating mode for Timer A.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~TACMR~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{4}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{TAPLO}} & \bitbox{1}{\miniscule{TAMRSU}} & \bitbox{1}{\miniscule{TAPWMIE}} & 
-\bitbox{1}{\miniscule{TAILD}} & \bitbox{1}{\miniscule{TASNAPS}} & \bitbox{1}{\miniscule{TAWOT}} &
-\bitbox{1}{\miniscule{TAMIE}} & \bitbox{1}{\miniscule{TACDIR}} & \bitbox{1}{\miniscule{TAAMS}} & \bitbox{1}{\miniscule{TACMR}} & \bitbox{2}{\miniscule{TAMR}}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMTAMR.pdf}
 \caption{GPTMTAMR Register — Timer A Mode Configuration}
 \end{figure}
 
@@ -413,12 +390,7 @@ The \texttt{TAILR} register sets the start/reload value for Timer A.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~TACMR~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}{TAILR[31:16]} \\
-\bitheader{0-15} \\
-\bitbox{16}{TAILR[15:0]}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMTAILR.pdf}
 \caption{GPTMTAILR Register — Timer A Interval Load Value}
 \end{figure}
 
@@ -442,13 +414,7 @@ The \texttt{TAPR} register extends the timer range in 16-bit mode by providing a
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~TAPSR~}}]{16}
-     
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{8}{TAPSR} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMTAPR.pdf}
 \caption{GPTMTAPR Register — Timer A Prescaler (16-bit mode only)}
 \end{figure}
 
@@ -460,6 +426,9 @@ The \texttt{TAPR} register extends the timer range in 16-bit mode by providing a
   \item Effective divisor: \texttt{TAPSR + 1} in down-count mode (in count-up mode it extends the counter range instead)
 \end{itemize}
 
+\noindent
+\textbf{TAPSRH Field (Bits 15:8):} the prescaler's high byte, used only by the 32/64-bit wide timers (WTIMER0--WTIMER5), whose 32-bit halves get a 16-bit prescaler. On the 16/32-bit timers used in this experiment it plays no part: leave it 0.
+
 \bigskip
 \subsubsection*{GPTMCTL — Timer Control Register}
 
@@ -470,14 +439,7 @@ The \texttt{CTL} register enables/disables timers and configures their behavior.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{1}[bgcolor=gray!10]{\tiny{reserved}} &
-\bitbox{1}{\miniscule{TBPWML}} & \bitbox{1}{\miniscule{TBOTE}} & \bitbox{1}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{2}{\miniscule{TBEVENT}} & \bitbox{1}{\miniscule{TBSTALL}} & \bitbox{1}{\miniscule{TBEN}} &
-\bitbox{1}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{TAPWML}} & \bitbox{1}{\miniscule{TAOTE}} & \bitbox{1}{\miniscule{RTCEN}} & \bitbox{2}{\miniscule{TAEVENT}} & \bitbox{1}{\miniscule{TASTALL}} & \bitbox{1}{\miniscule{TAEN}}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMCTL.pdf}
 \caption{GPTMCTL Register — Timer Enable and Control}
 \end{figure}
 
@@ -499,13 +461,7 @@ The \texttt{IMR} register enables or disables (masks/unmasks) timer interrupts.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~CBEIM~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{4}[bgcolor=gray!10]{\tiny{reserved}} &
-\bitbox{1}{\miniscule{TBMIM}} & \bitbox{1}{\miniscule{CBEIM}} & \bitbox{1}{\miniscule{CBMIM}} & \bitbox{1}{\miniscule{TBTOIM}} & \bitbox{3}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{TAMIM}} & \bitbox{1}{\miniscule{RTCIM}} & \bitbox{1}{\miniscule{CAEIM}} &  \bitbox{1}{\miniscule{CAMIM}} & \bitbox{1}{\miniscule{TATOIM}}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMIMR.pdf}
 \caption{GPTMIMR Register — Interrupt Mask}
 \end{figure}
 
@@ -526,13 +482,7 @@ Writing '1' to a bit in this register clears the corresponding interrupt flag.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{15}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{WUECINT}} \\
-\bitheader{0-15} \\
-\bitbox{4}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{TBMCINT}} & \bitbox{1}{\miniscule{CBECINT}} & \bitbox{1}{\miniscule{CBMCINT}} & \bitbox{1}{\miniscule{TBTOCINT}} &
-\bitbox{3}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{TAMCINT}} & \bitbox{1}{\miniscule{RTCCINT}} & \bitbox{1}{\miniscule{CAECINT}} & \bitbox{1}{\miniscule{CAMCINT}} & \bitbox{1}{\miniscule{TATOCINT}}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPTMICR.pdf}
 \caption{GPTMICR Register — Interrupt Clear}
 \end{figure}
 
@@ -619,8 +569,8 @@ To configure the SysTick timer:
   \item Configure \texttt{SysTick->CTRL}:
     \begin{itemize}[nosep]
       \item Set bit 0 (ENABLE) to enable the timer
-      \item Set bit 1 (TICKINT) to enable interrupts
-      \item Set bit 2 (CLKSOURCE) to use processor clock
+      \item Set bit 1 (INTEN) to enable interrupts
+      \item Set bit 2 (CLK\_SRC) to use processor clock
     \end{itemize}
   \item Implement \texttt{SysTick\_Handler()} to handle interrupts
 \end{enumerate}
