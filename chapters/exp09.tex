@@ -116,68 +116,47 @@ The TM4C123 ADC modules are configured via registers. Refer to the datasheet for
 
 \bigskip
 \subsubsection*{RCGCADC — ADC Run Mode Clock Gating Control}
-Enables/disables clock for ADC modules. Bits correspond to modules (1 = enable, 0 = disable).
+Enables/disables the clock of each ADC module: bit R0 is ADC0 and bit R1 is ADC1 (1 = enable, 0 = disable).
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{14}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{ADC1}} & \bitbox{1}{\tiny{ADC0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/RCGCADC.pdf}
 \caption{RCGCADC Register — ADC Run Mode Clock Gating Control}
 \end{figure}
 
 \bigskip
 \subsubsection*{ADCACTSS — ADC Active Sample Sequencer}
-Enables/disables sample sequencers. Bits correspond to sequencers (1 = enable, 0 = disable). BUSY indicates ADC status (1 = busy, 0 = idle).
+Enables/disables sample sequencers: bit ASENx enables sequencer x (1 = enable, 0 = disable). BUSY indicates ADC status (1 = busy, 0 = idle).
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{15}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{BUSY}} \\
-\bitheader{0-15} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{SS3}} & \bitbox{1}{\tiny{SS2}} & \bitbox{1}{\tiny{SS1}} & \bitbox{1}{\tiny{SS0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/ADCACTSS.pdf}
 \caption{ADCACTSS Register — ADC Active Sample Sequencer}
 \end{figure}
 
 \bigskip
-\subsubsection*{ADCSSMUXn — ADC Sample Sequence Input Multiplexer Select}
-Selects input channels for each sample in a sequencer. Each 4-bit field (MUX0-MUX7) specifies the channel (0-11 for AIN0-AIN11).
+\subsubsection*{ADCSSMUX3 — ADC Sample Sequence Input Multiplexer Select 3}
+Selects the input channel for each sample of a sequencer. This experiment uses sequencer 3, which takes a single sample, so \texttt{ADCSSMUX3} has one 4-bit field, MUX0, holding the channel (0--11 for AIN0--AIN11). Sequencers 0--2 have their own registers (\texttt{ADCSSMUX0}--\texttt{ADCSSMUX2}) with one MUX field per sample: eight for sequencer 0, four for sequencers 1 and 2.
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{4}{MUX7} & \bitbox{4}{MUX6} & \bitbox{4}{MUX5} & \bitbox{4}{MUX4} \\
-\bitheader{0-15} \\
-\bitbox{4}{MUX3} & \bitbox{4}{MUX2} & \bitbox{4}{MUX1} & \bitbox{4}{MUX0} \\
-\end{bytefield}
-\caption{ADCSSMUXn Register — ADC Sample Sequence Input Multiplexer Select}
+\includegraphics[width=\linewidth]{resources/registers/ADCSSMUX3.pdf}
+\caption{ADCSSMUX3 Register — ADC Sample Sequence Input Multiplexer Select 3}
 \end{figure}
 
 \bigskip
-\subsubsection*{ADCSSCTLn — ADC Sample Sequence Control}
-Configures each sample in a sequence. The END bit must be set for the final sample. This 32-bit register handles up to eight samples.
+\subsubsection*{ADCSSCTL3 — ADC Sample Sequence Control 3}
+Configures each sample of a sequence, and the END bit must be set for the last one. Sequencer 3 has a single sample, so \texttt{ADCSSCTL3} holds only the four bits of sample 0, and END0 must always be set. (\texttt{ADCSSCTL0} repeats the same four bits for each of sequencer 0's eight samples, TS7--D0.)
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{1}{\tiny{TS7}} & \bitbox{1}{\tiny{IE7}} & \bitbox{1}{\tiny{END7}} & \bitbox{1}{\tiny{D7}} & \bitbox{1}{\tiny{TS6}} & \bitbox{1}{\tiny{IE6}} & \bitbox{1}{\tiny{END6}} & \bitbox{1}{\tiny{D6}} & \bitbox{1}{\tiny{TS5}} & \bitbox{1}{\tiny{IE5}} & \bitbox{1}{\tiny{END5}} & \bitbox{1}{\tiny{D5}} & \bitbox{1}{\tiny{TS4}} & \bitbox{1}{\tiny{IE4}} & \bitbox{1}{\tiny{END4}} & \bitbox{1}{\tiny{D4}} \\
-\bitheader{0-15} \\
-\bitbox{1}{\tiny{TS3}} & \bitbox{1}{\tiny{IE3}} & \bitbox{1}{\tiny{END3}} & \bitbox{1}{\tiny{D3}} & \bitbox{1}{\tiny{TS2}} & \bitbox{1}{\tiny{IE2}} & \bitbox{1}{\tiny{END2}} & \bitbox{1}{\tiny{D2}} & \bitbox{1}{\tiny{TS1}} & \bitbox{1}{\tiny{IE1}} & \bitbox{1}{\tiny{END1}} & \bitbox{1}{\tiny{D1}} & \bitbox{1}{\tiny{TS0}} & \bitbox{1}{\tiny{IE0}} & \bitbox{1}{\tiny{END0}} & \bitbox{1}{\tiny{D0}} \\
-\end{bytefield}
-\caption{ADCSSCTLn Register — ADC Sample Sequence Control}
+\includegraphics[width=\linewidth]{resources/registers/ADCSSCTL3.pdf}
+\caption{ADCSSCTL3 Register — ADC Sample Sequence Control 3}
 \end{figure}
 
 Where:
 \begin{itemize}[nosep]
-  \item TSx: Temperature sensor select (1 = sample temperature sensor)
-  \item IEx: Interrupt enable (1 = enable interrupt on sample completion)
-  \item ENDx: End of sequence (1 = last sample in sequence)
-  \item Dx: Differential select (1 = differential input, 0 = single-ended)
-  \item x: Sample index (0-7)
+  \item TS0: Temperature sensor select (1 = sample temperature sensor)
+  \item IE0: Interrupt enable (1 = enable interrupt on sample completion)
+  \item END0: End of sequence (1 = last sample in sequence)
+  \item D0: Differential select (1 = differential input, 0 = single-ended)
 \end{itemize}
 
 \bigskip
@@ -185,12 +164,7 @@ Where:
 Selects trigger source for each sample sequencer. Each 4-bit field (EM0-EM3) specifies the trigger source.
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{4}{EM3} & \bitbox{4}{EM2} & \bitbox{4}{EM1} & \bitbox{4}{EM0} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/ADCEMUX.pdf}
 \caption{ADCEMUX Register — ADC Event Multiplexer Select}
 \end{figure}
 The EMx field specifies the trigger source for sample sequencer x:
@@ -226,12 +200,7 @@ The EMx field specifies the trigger source for sample sequencer x:
 Initiates sampling for the specified sample sequencer when triggered by the processor.
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{1}{\tiny{GSYNC}} & \bitbox{3}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{SYNCWAIT}} & \bitbox{11}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{SS3}} & \bitbox{1}{\tiny{SS2}} & \bitbox{1}{\tiny{SS1}} & \bitbox{1}{\tiny{SS0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/ADCPSSI.pdf}
 \caption{ADCPSSI Register — ADC Processor Sample Sequence Initiate}
 \end{figure}
 
@@ -245,17 +214,12 @@ Where:
 \textbf{Note}: The SSx bits are write-only and automatically clear after initiating the conversion. For synchronized sampling across modules, set GSYNC in one module to trigger all modules with SYNCWAIT enabled.
 
 \bigskip
-\subsubsection*{ADCSSFIFOn — ADC Sample Sequence FIFO}
+\subsubsection*{ADCSSFIFO3 — ADC Sample Sequence FIFO 3}
 Holds the conversion results for the specified sample sequencer. Each read retrieves the next sample from the FIFO.
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{4}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{12}{\tiny{DATA}} \\
-\end{bytefield}
-\caption{ADCSSFIFOn Register — ADC Sample Sequence FIFO}
+\includegraphics[width=\linewidth]{resources/registers/ADCSSFIFO3.pdf}
+\caption{ADCSSFIFO3 Register — ADC Sample Sequence FIFO 3}
 \end{figure}
 
 Where:
@@ -264,7 +228,7 @@ Where:
   \item reserved: Unused bits
 \end{itemize}
 
-You can read from the ADCSSFIFOn register to retrieve conversion results. Each read operation removes the oldest sample from the FIFO. Ensure that the FIFO is not empty before reading to avoid invalid data. You can check the FIFO status using the ADCSSSTAT register (refer to the datasheet for details).
+You can read from the ADCSSFIFO3 register (sequencers 0--2 have \texttt{ADCSSFIFO0}--\texttt{ADCSSFIFO2}, laid out the same) to retrieve conversion results. Each read operation removes the oldest sample from the FIFO. Ensure that the FIFO is not empty before reading to avoid invalid data. You can check the FIFO status using the ADCSSSTAT register (refer to the datasheet for details).
 
 
 \bigskip
@@ -273,19 +237,13 @@ Holds the raw interrupt status for each sample sequencer.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{15}[bgcolor=gray!10]{\tiny{reserved}}  & \bitbox{1}{\tiny{INRDC}}\\
-\bitheader{0-15} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} &
-    \bitbox{1}{\tiny{SS3}} & \bitbox{1}{\tiny{SS2}} & \bitbox{1}{\tiny{SS1}} & \bitbox{1}{\tiny{SS0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/ADCRIS.pdf}
 \caption{ADCRIS Register — ADC Raw Interrupt Status}
 \end{figure}
 
 Where:
 \begin{itemize}[nosep]
-  \item SSx: Sample Sequencer x Interrupt Status (1 = interrupt pending, 0 = no interrupt)
+  \item INRx: Sample Sequencer x Raw Interrupt Status (1 = interrupt pending, 0 = no interrupt)
   \item INRDC: Digital Comparator Raw Interrupt Status
   \item reserved: Unused bits
 \end{itemize}
@@ -294,13 +252,7 @@ Where:
 Masks/unmasks interrupts for each sample sequencer.
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}}  & \bitbox{1}{\miniscule{DCONSS3}} & \bitbox{1}{\miniscule{DCONSS2}} & \bitbox{1}{\miniscule{DCONSS1}} & \bitbox{1}{\miniscule{DCONSS0}} \\
-\bitheader{0-15} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} &
-    \bitbox{1}{\tiny{MASK3}} & \bitbox{1}{\tiny{MASK2}} & \bitbox{1}{\tiny{MASK1}} & \bitbox{1}{\tiny{MASK0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/ADCIM.pdf}
 \caption{ADCIM Register — ADC Interrupt Mask}
 \end{figure}
 
@@ -318,18 +270,13 @@ Where:
 Holds and clears the interrupt status for each sample sequencer.
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~ENABL~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\miniscule{DCINSS3}} & \bitbox{1}{\miniscule{DCINSS2}} & \bitbox{1}{\miniscule{DCINSS1}} & \bitbox{1}{\miniscule{DCINSS0}} \\
-\bitheader{0-15} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{IN3}} & \bitbox{1}{\tiny{IN2}} & \bitbox{1}{\tiny{IN1}} & \bitbox{1}{\tiny{IN0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/ADCISC.pdf}
 \caption{ADCISC Register — ADC Interrupt Status and Clear}
 \end{figure}
 
 Where:
 \begin{itemize}[nosep]
-  \item SSx: Sample Sequencer x Interrupt Clear (write 1 to clear interrupt)
+  \item INx: Sample Sequencer x Interrupt Status and Clear (write 1 to clear interrupt)
   \item DCINSSx: Digital Comparator Interrupt Clear for Sample Sequencer x (write 1 to clear comparator interrupt)
   \item reserved: Unused bits
 \end{itemize}
@@ -342,18 +289,13 @@ To configure GPIO pins for ADC input, you will need to set the appropriate GPIO 
 Enables/disables digital functionality for GPIO pins. To use a pin as an analog input, its corresponding bit in this register must be cleared (0 = disable digital function).
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~PF7~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{Px7} & \bitbox{1}{Px6} & \bitbox{1}{Px5} & \bitbox{1}{Px4} & \bitbox{1}{Px3} & \bitbox{1}{Px2} & \bitbox{1}{Px1} & \bitbox{1}{Px0}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIODEN.pdf}
 \caption{GPIODEN Register (Port x) — Digital Enable}
 \end{figure}
 
 Where:
 \begin{itemize}[nosep]
-    \item Pxn: Digital Enable for Pin n of Port x (1 = enable digital function, 0 = disable digital function)
+    \item DEN bit n: Digital Enable for Pin n of Port x (1 = enable digital function, 0 = disable digital function)
     \item reserved: Unused bits
     \item x: Port letter (A-F)
     \item n: Pin number (0-7)
@@ -365,19 +307,13 @@ Note: To configure a pin for analog input, clear its corresponding bit in the GP
 Selects alternate functions for GPIO pins. To use a pin for ADC input, its corresponding bit in this register must be set (1 = alternate function enabled).
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~
-PF7~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{Px7} & \bitbox{1}{Px6} & \bitbox{1}{Px5} & \bitbox{1}{Px4} & \bitbox{1}{Px3} & \bitbox{1}{Px2} & \bitbox{1}{Px1} & \bitbox{1}{Px0}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIOAFSEL.pdf}
 \caption{GPIOAFSEL Register (Port x) — Alternate Function Select}
 \end{figure}
 
 Where:
 \begin{itemize}[nosep]
-    \item Pxn: Alternate Function Select for Pin n of Port x (1 = enable alternate function, 0 = GPIO function)
+    \item AFSEL bit n: Alternate Function Select for Pin n of Port x (1 = enable alternate function, 0 = GPIO function)
     \item reserved: Unused bits
     \item x: Port letter (A-F)
     \item n: Pin number (0-7)
@@ -389,19 +325,13 @@ Note: To configure a pin for ADC input, set its corresponding bit in the GPIOAFS
 Enables/disables analog functionality for GPIO pins. To use a pin as an analog input, its corresponding bit in this register must be set (1 = enable analog function).
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~
-PF7~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{Px7} & \bitbox{1}{Px6} & \bitbox{1}{Px5} & \bitbox{1}{Px4} & \bitbox{1}{Px3} & \bitbox{1}{Px2} & \bitbox{1}{Px1} & \bitbox{1}{Px0}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIOAMSEL.pdf}
 \caption{GPIOAMSEL Register (Port x) — Analog Mode Select}
 \end{figure}
 
 Where:
 \begin{itemize}[nosep]
-    \item Pxn: Analog Mode Select for Pin n of Port x (1 = enable analog function, 0 = disable analog function)
+    \item GPIOAMSEL bit n: Analog Mode Select for Pin n of Port x (1 = enable analog function, 0 = disable analog function)
     \item reserved: Unused bits
     \item x: Port letter (A-F)
     \item n: Pin number (0-7)

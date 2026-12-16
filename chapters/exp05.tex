@@ -261,12 +261,7 @@ Each bit corresponds to a single port (A-F). Writing a '1' to a bit enables the 
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~PA~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{10}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{PF} & \bitbox{1}{PE} & \bitbox{1}{PD} & \bitbox{1}{PC} & \bitbox{1}{PB} & \bitbox{1}{PA}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/RCGCGPIO.pdf}
 \caption{RCGCGPIO Register (\texttt{0x400FE608}) — GPIO Clock Control}
 \end{figure}
 
@@ -294,12 +289,7 @@ The \texttt{GPIO\_CR} register (Commit Register) then determines which pins can 
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~PF3~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{8}{Commit Mask}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIOCR.pdf}
 \caption{GPIO\_CR Register — Commit Control}
 \end{figure}
 
@@ -328,12 +318,7 @@ Writing '0' configures the pin as an input, while '1' configures it as an output
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~PF7~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{PF7} & \bitbox{1}{PF6} & \bitbox{1}{PF5} & \bitbox{1}{PF4} & \bitbox{1}{PF3} & \bitbox{1}{PF2} & \bitbox{1}{PF1} & \bitbox{1}{PF0}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIODIR.pdf}
 \caption{GPIODIR Register (Port F) — Direction Control}
 \end{figure}
 
@@ -362,12 +347,7 @@ Pins configured as digital inputs or outputs must have their corresponding bits 
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~PF7~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{PF7} & \bitbox{1}{PF6} & \bitbox{1}{PF5} & \bitbox{1}{PF4} & \bitbox{1}{PF3} & \bitbox{1}{PF2} & \bitbox{1}{PF1} & \bitbox{1}{PF0}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIODEN.pdf}
 \caption{GPIODEN Register (Port F) — Digital Enable}
 \end{figure}
 
@@ -396,12 +376,7 @@ PF1 = Red, PF2 = Blue, PF3 = Green.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{~PF7~}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{PF7} & \bitbox{1}{PF6} & \bitbox{1}{PF5} & \bitbox{1}{PF4} & \bitbox{1}{PF3} & \bitbox{1}{PF2} & \bitbox{1}{PF1} & \bitbox{1}{PF0}
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/GPIODATA.pdf}
 \caption{GPIODATA Register (Port F) — Data Output/Input}
 \end{figure}
 

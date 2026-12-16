@@ -207,14 +207,7 @@ Enables clock for UART modules. Each bit corresponds to a UART module (1 = enabl
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & 
-\bitbox{1}{\tiny{R7}} & \bitbox{1}{\tiny{R6}} & \bitbox{1}{\tiny{R5}} & \bitbox{1}{\tiny{R4}} & 
-\bitbox{1}{\tiny{R3}} & \bitbox{1}{\tiny{R2}} & \bitbox{1}{\tiny{R1}} & \bitbox{1}{\tiny{R0}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/RCGCUART.pdf}
 \caption{RCGCUART Register — UART Run Mode Clock Gating Control}
 \end{figure}
 
@@ -224,15 +217,7 @@ Configures UART operation including enable, transmit enable, and receive enable.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{1}{\tiny{CTSEN}} & \bitbox{1}{\tiny{RTSEN}} & \bitbox{2}[bgcolor=gray!10]{\tiny{reserved}} & 
-\bitbox{1}{\tiny{RTS}} & \bitbox{1}[bgcolor=gray!10]{\tiny{reserved}} & 
-\bitbox{1}{\tiny{RXE}} & \bitbox{1}{\tiny{TXE}} & \bitbox{1}{\tiny{LBE}} & 
-\bitbox{1}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{HSE}}& \bitbox{1}{\tiny{EOT}}& \bitbox{1}{\tiny{SMART}}& \bitbox{1}{\tiny{SIRLP}}& \bitbox{1}{\tiny{SIREN}}& \bitbox{1}{\miniscule{UARTEN}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/UARTCTL.pdf}
 \caption{UARTCTL Register — UART Control}
 \end{figure}
 
@@ -249,12 +234,7 @@ Contains the integer part of the baud rate divisor.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{16}{\tiny{DIVINT}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/UARTIBRD.pdf}
 \caption{UARTIBRD Register — UART Integer Baud-Rate Divisor}
 \end{figure}
 
@@ -269,12 +249,7 @@ Contains the fractional part of the baud rate divisor.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{10}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{6}{\tiny{DIVFRAC}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/UARTFBRD.pdf}
 \caption{UARTFBRD Register — UART Fractional Baud-Rate Divisor}
 \end{figure}
 
@@ -289,14 +264,7 @@ Configures data format including word length, FIFO enable, parity, and stop bits
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{SPS}} & \bitbox{2}{\tiny{WLEN}} & 
-\bitbox{1}{\tiny{FEN}} & \bitbox{1}{\tiny{STP2}} & \bitbox{1}{\tiny{EPS}} & 
-\bitbox{1}{\tiny{PEN}} & \bitbox{1}{\tiny{BRK}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/UARTLCRH.pdf}
 \caption{UARTLCRH Register — UART Line Control}
 \end{figure}
 
@@ -325,12 +293,7 @@ Selects the clock source for UART baud rate generation.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{12}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{4}{\tiny{CS}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/UARTCC.pdf}
 \caption{UARTCC Register — UART Clock Configuration}
 \end{figure}
 
@@ -349,14 +312,7 @@ Contains status flags for transmit/receive operations.
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
-\bitbox{8}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{TXFE}} & \bitbox{1}{\tiny{RXFF}} & 
-\bitbox{1}{\tiny{TXFF}} & \bitbox{1}{\tiny{RXFE}} & \bitbox{1}{\tiny{BUSY}} & 
-\bitbox{2}[bgcolor=gray!10]{\tiny{reserved}} & \bitbox{1}{\tiny{CTS}}\\
-\end{bytefield} 
+\includegraphics[width=\linewidth]{resources/registers/UARTFR.pdf} 
 \caption{UARTFR Register — UART Flag Register}
 \end{figure}
 
@@ -381,14 +337,7 @@ Contains the data to transmit or received data. Reading removes data from RX FIF
 
 \begin{figure}[H]
 \centering
-\begin{bytefield}[endianness=big,bitwidth=\widthof{\tiny{~UART0~}}]{16}
-\bitheader[lsb=16]{16-31} \\
-\bitbox{16}[bgcolor=gray!10]{\tiny{reserved}} \\
-\bitheader{0-15} \\
- \bitbox{4}[bgcolor=gray!10]{\tiny{reserved}} 
- &\bitbox{1}{\tiny{OE}} & \bitbox{1}{\tiny{BE}} & \bitbox{1}{\tiny{PE}} & \bitbox{1}{\tiny{FE}}
- & \bitbox{8}{\tiny{DATA}} \\
-\end{bytefield}
+\includegraphics[width=\linewidth]{resources/registers/UARTDR.pdf}
 \caption{UARTDR Register — UART Data Register}
 \end{figure}
 
