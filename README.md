@@ -1,4 +1,4 @@
-<a href="https://encs4110.birzeit.me"><img src="https://raw.githubusercontent.com/ECE-Birzeit/encs4110/main/docs/public/og.png" alt="ENCS4110 Computer Design Laboratory" width="100%"></a>
+<a href="https://encs4110.birzeit.me"><img src="https://raw.githubusercontent.com/ECE-Birzeit/encs4110/main/public/og.png" alt="ENCS4110 Computer Design Laboratory" width="100%"></a>
 
 # ENCS4110 · Lab manual (LaTeX)
 
